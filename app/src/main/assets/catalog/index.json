@@ -1,0 +1,107 @@
+{
+  "format": 1,
+  "generated": "2026-12-27",
+  "total": 321469,
+  "media": {
+    "paintings": 42912,
+    "drawings": 71231,
+    "prints": 136714,
+    "photographs": 22881,
+    "textiles": 37349,
+    "manuscripts": 10382
+  },
+  "sources": {
+    "met": {
+      "name": "The Metropolitan Museum of Art",
+      "harvested": 92710,
+      "count": 92710,
+      "highlights": 1568,
+      "noShape": 11691
+    },
+    "nga": {
+      "name": "National Gallery of Art",
+      "harvested": 59479,
+      "count": 59479,
+      "highlights": 1031
+    },
+    "aic": {
+      "name": "Art Institute of Chicago",
+      "harvested": 41043,
+      "count": 40995,
+      "highlights": 543
+    },
+    "cma": {
+      "name": "Cleveland Museum of Art",
+      "harvested": 25286,
+      "count": 25286,
+      "noShape": 8486,
+      "highlights": 126
+    },
+    "si": {
+      "name": "Smithsonian Institution",
+      "harvested": 68504,
+      "count": 68504,
+      "highlights": 460,
+      "noShape": 11
+    },
+    "rijks": {
+      "name": "Rijksmuseum",
+      "harvested": 4836,
+      "count": 4836,
+      "noShape": 2695,
+      "highlights": 252
+    },
+    "fng": {
+      "name": "Finnish National Gallery",
+      "harvested": 12037,
+      "count": 12025,
+      "highlights": 611
+    },
+    "walters": {
+      "name": "The Walters Art Museum",
+      "harvested": 9220,
+      "count": 9128,
+      "noShape": 742,
+      "highlights": 40
+    },
+    "wc": {
+      "name": "Wikimedia Commons",
+      "harvested": 9545,
+      "count": 8506,
+      "highlights": 5647
+    }
+  },
+  "tags": {
+    "landscape": 38005,
+    "seascape": 10674,
+    "city": 36824,
+    "portrait": 41281,
+    "still_life": 1205,
+    "flowers": 15780,
+    "animals": 28298,
+    "religious": 28648,
+    "myth_history": 23846,
+    "daily_life": 31841,
+    "abstract": 13423,
+    "nude": 8266,
+    "winter": 1905,
+    "night": 3405,
+    "maps": 903,
+    "impressionism": 4332,
+    "renaissance": 6004,
+    "baroque": 6396,
+    "romantic_realism": 18806,
+    "rococo_neoclassical": 5703,
+    "modern": 1013,
+    "nouveau_symbolism": 2116,
+    "ukiyo_e": 12940,
+    "europe": 185030,
+    "north_america": 71538,
+    "japan": 19149,
+    "china_korea": 4870,
+    "south_asia": 5717,
+    "islamic_world": 7922,
+    "africa_oceania_americas": 4283,
+    "highlight": 10278
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Quiet Frame</string>
+    <string name="dream_name">Quiet Frame art</string>
+    <string name="inputs">Inputs</string>
+    <string name="no_inputs">No inputs found. Open TV settings to check your HDMI connections.</string>
+</resources>

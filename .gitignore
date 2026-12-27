@@ -1,0 +1,15 @@
+.gradle/
+build/
+app/build/
+local.properties
+*.apk
+tools/state/
+tools/.jdk/
+.idea/
+*.iml
+# Optional custom fonts (see Fonts.kt) stay out of the repo: they are usually licensed.
+app/src/main/res/font/
+tools/catalog/cache/
+
+# Logs
+*.log

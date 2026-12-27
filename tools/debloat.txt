@@ -1,0 +1,42 @@
+# Quiet Frame debloat list, written for Sony BRAVIA sets on Google TV / Android TV 9-10.
+# Package names differ between brands and years: run tools/review-packages.ps1 to see yours.
+#
+# Format:  <group>  <action>  <package>   # note
+#   group  : core (always), streaming (-RemoveStreamingApps), assistant (-RemoveAssistant), cast (-RemoveCast)
+#   action : disable = pm disable-user --user 0   (app stays installed, just switched off)
+#            remove  = pm uninstall -k --user 0   (hidden for your user; restore.ps1 brings it back)
+# Packages that aren't on your TV are skipped. Everything here is undone by tools\restore.ps1.
+# setup.ps1 refuses to touch anything the TV needs to work (inputs, settings, Play Services, keyboard...).
+
+## Google TV home, ads and recommendations
+core       disable  com.google.android.apps.tv.launcherx          # Google TV home screen (ads, "For you")
+core       disable  com.google.android.tungsten.setupwraith       # re-enables Google TV home if left on
+core       disable  com.google.android.tvlauncher                 # older Android TV home (if present)
+core       disable  com.google.android.leanbacklauncher.recommendations
+core       disable  com.google.android.tvrecommendations          # recommendation feed service
+core       disable  com.google.android.backdrop                   # Google "Ambient mode" screensaver
+core       disable  com.google.android.apps.tv.dreamx             # Google TV ambient screensaver (newer builds)
+core       disable  com.google.android.videos                     # Google TV / Play Movies
+core       disable  com.google.android.play.games                 # Play Games
+core       disable  com.google.android.feedback                   # feedback uploader
+
+## Streaming apps  (-RemoveStreamingApps)
+streaming  remove   com.google.android.youtube.tv
+streaming  remove   com.google.android.youtube.tvmusic
+streaming  remove   com.google.android.youtube.tvkids
+streaming  remove   com.netflix.ninja
+streaming  remove   com.amazon.amazonvideo.livingroom
+streaming  remove   com.disney.disneyplus
+streaming  remove   com.hulu.livingroomplus
+streaming  remove   com.apple.atve.sony.appletv
+streaming  remove   com.spotify.tv.android
+
+## Voice assistant  (-RemoveAssistant)  -- the remote's mic/Google button stops working
+assistant  disable  com.google.android.katniss                    # Google app for TV (Assistant, voice search)
+
+## Chromecast built-in  (-RemoveCast)  -- you can no longer cast from your phone
+cast       disable  com.google.android.apps.mediashell
+
+## Sony extras: run tools\review-packages.ps1 to list the Sony/Google packages on YOUR TV,
+## then add lines here, e.g.:
+# core     remove   com.sony.dtv.example

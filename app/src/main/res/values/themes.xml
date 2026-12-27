@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.QuietFrame" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:colorAccent">#E8C99B</item>
+        <item name="android:colorPrimary">#1C1C1E</item>
+        <item name="android:windowDisablePreview">false</item>
+    </style>
+
+    <style name="Theme.QuietFrame.Splash">
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowDisablePreview">true</item>
+    </style>
+</resources>
