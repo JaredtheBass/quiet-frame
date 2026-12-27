@@ -8,9 +8,10 @@
 // request), works too small for a TV are dropped, and the catalog key records which ready-made
 // thumbnail width to ask for: "1920|File_name.jpg". Works whose size isn't known yet stay out.
 //
-// Wikimedia limits anonymous API clients to a few dozen requests a minute, so the first full
-// size table takes around five hours. It is resumable: answers are kept in cache/wc_sizes.tsv,
-// best-known paintings are looked up first, and each run of
+// Wikimedia throttles clients that don't identify themselves to a few dozen requests a minute
+// (hours for the full table); with PROJECT_URL set in lib.mjs it takes about fifteen minutes.
+// It is resumable either way: answers are kept in cache/wc_sizes.tsv, best-known paintings are
+// looked up first, and each run of
 //   node tools/catalog/build-catalog.mjs --only wc --refresh wc [--wc-lookups 20000]
 // carries on where the last one stopped (--wc-requery asks Wikidata for the painting list again).
 import path from 'node:path';

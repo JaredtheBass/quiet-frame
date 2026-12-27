@@ -4,7 +4,7 @@
 
 Quiet Frame replaces the stock Google TV / Android TV home screen with a quiet one — a clock and
 your inputs, nothing else — and turns the TV into an art display when you're not watching it,
-drawing on **<!-- catalog:pitch -->321,000+ public-domain works from nine open-access collections<!-- /catalog:pitch -->**. It also gives you
+drawing on **<!-- catalog:pitch -->401,000+ public-domain works from nine open-access collections<!-- /catalog:pitch -->**. It also gives you
 your own splash screen and screensaver, and on Sony BRAVIA sets it dims the backlight while art is
 showing so the TV can stay on all day at a fraction of the power.
 
@@ -39,26 +39,25 @@ pictures directly from the museums.
 | Collection | Works | Marked as highlights |
 |---|---:|---:|
 | The Metropolitan Museum of Art | 92,710 | 1,568 |
+| Wikimedia Commons | 88,103 | 5,647 |
 | Smithsonian Institution | 68,504 | 460 |
 | National Gallery of Art | 59,479 | 1,031 |
 | Art Institute of Chicago | 40,995 | 543 |
 | Cleveland Museum of Art | 25,286 | 126 |
 | Finnish National Gallery | 12,025 | 611 |
 | The Walters Art Museum | 9,128 | 40 |
-| Wikimedia Commons | 8,506 | 5,647 |
 | Rijksmuseum | 4,836 | 252 |
-| **Total** | **321,469** | **10,278** |
+| **Total** | **401,066** | **10,278** |
 
-42,912 paintings · 71,231 drawings & watercolors · 136,714 prints · 22,881 photographs · 37,349 textiles & wallpapers · 10,382 manuscripts & calligraphy. Catalog built 2026-12-27.
+122,509 paintings · 71,231 drawings & watercolors · 136,714 prints · 22,881 photographs · 37,349 textiles & wallpapers · 10,382 manuscripts & calligraphy. Catalog built 2026-12-27.
 <!-- /catalog:table -->
 
 The Smithsonian entries come from its American Art Museum, National Museum of Asian Art, Cooper
 Hewitt, National Portrait Gallery and Hirshhorn. The Wikimedia Commons entries are paintings held
 by museums with no open data service of their own — the Louvre, the Prado, the Uffizi, the
 Hermitage, London's National Gallery, the Musée d'Orsay and thousands of smaller collections —
-limited to artists who died before 1926 and to images verified as large enough for a TV. That
-list is still growing: Wikimedia only allows slow lookups, and about 186,000 candidate paintings
-are being checked a batch at a time (see [docs/CATALOG.md](docs/CATALOG.md)).
+limited to artists who died before 1926 and to images verified as large enough for a TV (about
+186,000 candidates were checked; see [docs/CATALOG.md](docs/CATALOG.md)).
 
 **Collections** (Settings › Art › Collection) — thirty-one ready-made ones:
 
@@ -90,7 +89,7 @@ are being checked a batch at a time (see [docs/CATALOG.md](docs/CATALOG.md)).
 Why no Rothko or Warhol? Copyright. Art made after about 1930 is generally still protected, so
 "modern" here means the first decades of abstraction — Kandinsky, Mondrian, Klee, Malevich.
 
-No images ship with the app. The catalog is a list (<!-- catalog:size -->10 MB<!-- /catalog:size -->); each TV downloads the works it
+No images ship with the app. The catalog is a list (<!-- catalog:size -->14 MB<!-- /catalog:size -->); each TV downloads the works it
 shows, 150 at a time by default (about 90 MB of storage), scaled to the screen.
 Categories are assigned by keyword rules and are good, not perfect — see
 [docs/CATALOG.md](docs/CATALOG.md).

@@ -23,12 +23,16 @@ Institute of Chicago's paged API and on Wikidata's query service. Raw downloads 
 results are kept in `tools/catalog/cache/` (git-ignored, roughly 800 MB) so a rerun only fetches
 what you ask it to.
 
-**Wikimedia Commons is the slow one.** Paintings found through Wikidata only enter the catalog
-once the builder has looked up the real pixel size of their image on Commons, and Wikimedia
-limits anonymous clients to a few dozen requests a minute. Sizing all ~186,000 candidates takes
-around five hours in total. The lookup is resumable and starts with the best-known paintings:
-every `--only wc --refresh wc` run continues from the last, and `--wc-lookups N` stops after N
-new files. The builder's log says how many candidates are still waiting.
+**Wikimedia Commons needs one extra step.** Paintings found through Wikidata only enter the
+catalog once the builder has looked up the real pixel size of their image on Commons (about
+186,000 files, 50 per request). Wikimedia treats clients very differently depending on whether
+they say who they are: with a project address in the user agent (`PROJECT_URL` in
+`tools/catalog/lib.mjs`) the whole lookup takes about a quarter of an hour; without one it is
+throttled to a few dozen requests a minute and takes hours. Either way it is resumable and starts
+with the best-known paintings: answers are kept in `cache/wc_sizes.tsv`, every
+`--only wc --refresh wc` run continues from the last, `--wc-lookups N` stops after N new files,
+and the builder's log says how many candidates are still waiting. If you fork the project, put
+your own address there.
 
 ## What gets in
 
