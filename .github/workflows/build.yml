@@ -1,0 +1,83 @@
+name: Build
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Every push and pull request: run the tests and build an APK for trying out. That APK is
+  # signed with a throwaway key made for this one run, so it can't update anybody's install.
+  test-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Check catalog tools
+        run: for f in tools/catalog/*.mjs tools/catalog/sources/*.mjs; do node --check "$f"; done
+      - name: Test and build
+        run: chmod +x gradlew && ./gradlew --no-daemon testDebugUnitTest assembleDebug
+      - run: cp app/build/outputs/apk/debug/app-debug.apk QuietFrame-test-build.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QuietFrame-test-build
+          path: QuietFrame-test-build.apk
+
+  # Version tags only: build the official APK. The "release" environment holds the signing key
+  # and requires the maintainer's approval before this job may start (docs/RELEASING.md).
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test-build
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Only release what was merged to main
+        run: |
+          git fetch origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::Tag $GITHUB_REF_NAME points at a commit that is not on main. Releases are built only from reviewed commits."
+            exit 1
+          fi
+      - name: Load the release key
+        env:
+          QF_KEYSTORE_BASE64: ${{ secrets.QF_KEYSTORE_BASE64 }}
+          QF_KEYSTORE_PASSWORD: ${{ secrets.QF_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$QF_KEYSTORE_BASE64" ] || [ -z "$QF_KEYSTORE_PASSWORD" ]; then
+            echo "::error::The release environment has no signing key yet. Run tools/new-release-key.ps1 once (docs/RELEASING.md)."
+            exit 1
+          fi
+          echo "$QF_KEYSTORE_BASE64" | tr -d '\r\n' | base64 -d > "$RUNNER_TEMP/release.keystore"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Build and sign
+        env:
+          QF_KEYSTORE_FILE: ${{ runner.temp }}/release.keystore
+          QF_KEYSTORE_PASSWORD: ${{ secrets.QF_KEYSTORE_PASSWORD }}
+        run: chmod +x gradlew && ./gradlew --no-daemon testDebugUnitTest assembleRelease
+      - name: Remove the key from the runner
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.keystore"
+      - run: cp app/build/outputs/apk/release/app-release.apk QuietFrame.apk
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: QuietFrame.apk
+          generate_release_notes: true
