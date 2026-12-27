@@ -21,7 +21,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
       - name: Check catalog tools
         run: for f in tools/catalog/*.mjs tools/catalog/sources/*.mjs; do node --check "$f"; done
       - name: Test and build
@@ -66,7 +65,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
       - name: Build and sign
         env:
           QF_KEYSTORE_FILE: ${{ runner.temp }}/release.keystore
