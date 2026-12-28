@@ -201,7 +201,7 @@ and brings back the stock home screen and screensaver. A factory reset also retu
 - **Replace the manufacturer's boot logo.** That lives on the read-only system partition. Quiet
   Frame's splash appears right after it.
 - **Be a true Frame-style panel.** Samsung's Frame uses dedicated firmware and a matte panel. Here,
-  "low power" means a very low backlight, which cuts power draw a lot — but it is still an LCD
+  "low power" means a very low backlight, which cuts power draw a lot — but it is still a display
   running normally.
 - **Always wake the TV on schedule.** It works when the TV keeps its network on in standby
   (Sony: Settings › Network & Internet › Remote Start: On). Otherwise use the TV's own on-timer.
